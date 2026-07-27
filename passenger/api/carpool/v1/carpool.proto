@@ -1,0 +1,225 @@
+syntax = "proto3";
+
+package api.carpool.v1;
+
+option go_package = "passenger/api/carpool/v1;v1";
+option java_multiple_files = true;
+option java_package = "api.carpool.v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service Carpool {
+	rpc ConfirmOrder (ConfirmOrderRequest) returns (ConfirmOrderReply) {
+		option (google.api.http) = {
+			post: "/passenger/carpool/order/confirm"
+			body: "*"
+		};
+	}
+
+	rpc CreateOrder (CreateOrderRequest) returns (CreateOrderReply) {
+		option (google.api.http) = {
+			post: "/passenger/carpool/orders"
+			body: "*"
+		};
+	}
+
+	rpc GetOrder (GetOrderRequest) returns (GetOrderReply) {
+		option (google.api.http) = {
+			get: "/passenger/carpool/orders/{order_id}"
+		};
+	}
+
+	rpc PayOrder (PayOrderRequest) returns (PayOrderReply) {
+		option (google.api.http) = {
+			post: "/passenger/carpool/orders/{order_id}/pay"
+			body: "*"
+		};
+	}
+
+	rpc CompleteOrder (CompleteOrderRequest) returns (CompleteOrderReply) {
+		option (google.api.http) = {
+			post: "/passenger/carpool/orders/{order_id}/complete"
+			body: "*"
+		};
+	}
+
+	rpc ShareOrder (ShareOrderRequest) returns (ShareOrderReply) {
+		option (google.api.http) = {
+			post: "/passenger/carpool/orders/{order_id}/share"
+			body: "*"
+		};
+	}
+
+	rpc SOSOrder (SOSOrderRequest) returns (SOSOrderReply) {
+		option (google.api.http) = {
+			post: "/passenger/carpool/orders/{order_id}/sos"
+			body: "*"
+		};
+	}
+
+	rpc ReviewOrder (ReviewOrderRequest) returns (ReviewOrderReply) {
+		option (google.api.http) = {
+			post: "/passenger/carpool/orders/{order_id}/reviews"
+			body: "*"
+		};
+	}
+}
+
+enum DepartureMode {
+	DEPARTURE_MODE_UNSPECIFIED = 0;
+	DEPARTURE_MODE_IMMEDIATE = 1;
+	DEPARTURE_MODE_RESERVATION = 2;
+}
+
+enum OrderStatus {
+	ORDER_STATUS_UNSPECIFIED = 0;
+	ORDER_STATUS_PENDING_PAYMENT = 1;
+	ORDER_STATUS_PAID = 2;
+	ORDER_STATUS_WAITING_DRIVER = 3;
+	ORDER_STATUS_ACCEPTED = 4;
+	ORDER_STATUS_IN_PROGRESS = 5;
+	ORDER_STATUS_COMPLETED = 6;
+	ORDER_STATUS_CANCELLED = 7;
+	ORDER_STATUS_CLOSED = 8;
+}
+
+message Location {
+	string address = 1;
+	string city = 2;
+	double longitude = 3;
+	double latitude = 4;
+}
+
+message ConfirmOrderRequest {
+	string passenger_id = 1;
+	Location start = 2;
+	Location end = 3;
+	DepartureMode departure_mode = 4;
+	google.protobuf.Timestamp departure_time = 5;
+	repeated string special_requirements = 6;
+	int32 passenger_count = 7;
+}
+
+message ConfirmOrderReply {
+	CarpoolPrice price = 1;
+	string insurance_notice = 2;
+	int32 pay_timeout_minutes = 3;
+	int32 distance_meters = 4;
+	int32 duration_seconds = 5;
+	string route_polyline = 6;
+}
+
+message CreateOrderRequest {
+	string passenger_id = 1;
+	Location start = 2;
+	Location end = 3;
+	DepartureMode departure_mode = 4;
+	google.protobuf.Timestamp departure_time = 5;
+	repeated string special_requirements = 6;
+	int32 passenger_count = 7;
+	bool insurance_confirmed = 8;
+}
+
+message CreateOrderReply {
+	CarpoolOrder order = 1;
+}
+
+message GetOrderRequest {
+	string order_id = 1;
+	string passenger_id = 2;
+}
+
+message GetOrderReply {
+	CarpoolOrder order = 1;
+}
+
+message PayOrderRequest {
+	string order_id = 1;
+	string passenger_id = 2;
+	string pay_channel = 3;
+}
+
+message PayOrderReply {
+	CarpoolOrder order = 1;
+	string payment_token = 2;
+	string payment_signature = 3;
+}
+
+message CompleteOrderRequest {
+	string order_id = 1;
+	string passenger_id = 2;
+	Location completed_location = 3;
+}
+
+message CompleteOrderReply {
+	CarpoolOrder order = 1;
+}
+
+message ShareOrderRequest {
+	string order_id = 1;
+	string passenger_id = 2;
+}
+
+message ShareOrderReply {
+	string share_token = 1;
+	string share_url = 2;
+	google.protobuf.Timestamp expired_at = 3;
+}
+
+message SOSOrderRequest {
+	string order_id = 1;
+	string passenger_id = 2;
+	Location current_location = 3;
+	string message = 4;
+}
+
+message SOSOrderReply {
+	string sos_id = 1;
+	string status = 2;
+	string message = 3;
+}
+
+message ReviewOrderRequest {
+	string order_id = 1;
+	string passenger_id = 2;
+	int32 rating = 3;
+	string content = 4;
+}
+
+message ReviewOrderReply {
+	string review_id = 1;
+	string message = 2;
+}
+
+message CarpoolOrder {
+	string order_id = 1;
+	string passenger_id = 2;
+	string driver_id = 3;
+	string trip_id = 4;
+	Location start = 5;
+	Location end = 6;
+	DepartureMode departure_mode = 7;
+	google.protobuf.Timestamp departure_time = 8;
+	repeated string special_requirements = 9;
+	OrderStatus status = 10;
+	CarpoolPrice price = 11;
+	google.protobuf.Timestamp pay_deadline = 12;
+	google.protobuf.Timestamp paid_at = 13;
+	google.protobuf.Timestamp completed_at = 14;
+	int32 passenger_count = 15;
+	string route_polyline = 16;
+	int32 distance_meters = 17;
+	int32 duration_seconds = 18;
+}
+
+message CarpoolPrice {
+	int32 distance_meters = 1;
+	double distance_km = 2;
+	double base_price = 3;
+	double price_per_km = 4;
+	double original_amount = 5;
+	double discount_amount = 6;
+	double payable_amount = 7;
+	string rule_version = 8;
+}

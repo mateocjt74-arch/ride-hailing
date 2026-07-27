@@ -1,0 +1,513 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: Carpool API
+    version: 0.0.1
+paths:
+    /passenger/carpool/order/confirm:
+        post:
+            tags:
+                - Carpool
+            operationId: Carpool_ConfirmOrder
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ConfirmOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ConfirmOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /passenger/carpool/orders:
+        post:
+            tags:
+                - Carpool
+            operationId: Carpool_CreateOrder
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /passenger/carpool/orders/{orderId}:
+        get:
+            tags:
+                - Carpool
+            operationId: Carpool_GetOrder
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: passengerId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /passenger/carpool/orders/{orderId}/complete:
+        post:
+            tags:
+                - Carpool
+            operationId: Carpool_CompleteOrder
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CompleteOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CompleteOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /passenger/carpool/orders/{orderId}/pay:
+        post:
+            tags:
+                - Carpool
+            operationId: Carpool_PayOrder
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PayOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PayOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /passenger/carpool/orders/{orderId}/reviews:
+        post:
+            tags:
+                - Carpool
+            operationId: Carpool_ReviewOrder
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ReviewOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ReviewOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /passenger/carpool/orders/{orderId}/share:
+        post:
+            tags:
+                - Carpool
+            operationId: Carpool_ShareOrder
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ShareOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ShareOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /passenger/carpool/orders/{orderId}/sos:
+        post:
+            tags:
+                - Carpool
+            operationId: Carpool_SOSOrder
+            parameters:
+                - name: orderId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SOSOrderRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SOSOrderReply'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+components:
+    schemas:
+        CarpoolOrder:
+            type: object
+            properties:
+                orderId:
+                    type: string
+                passengerId:
+                    type: string
+                driverId:
+                    type: string
+                tripId:
+                    type: string
+                start:
+                    $ref: '#/components/schemas/Location'
+                end:
+                    $ref: '#/components/schemas/Location'
+                departureMode:
+                    type: integer
+                    format: enum
+                departureTime:
+                    type: string
+                    format: date-time
+                specialRequirements:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    type: integer
+                    format: enum
+                price:
+                    $ref: '#/components/schemas/CarpoolPrice'
+                payDeadline:
+                    type: string
+                    format: date-time
+                paidAt:
+                    type: string
+                    format: date-time
+                completedAt:
+                    type: string
+                    format: date-time
+                passengerCount:
+                    type: integer
+                    format: int32
+                routePolyline:
+                    type: string
+                distanceMeters:
+                    type: integer
+                    format: int32
+                durationSeconds:
+                    type: integer
+                    format: int32
+        CarpoolPrice:
+            type: object
+            properties:
+                distanceMeters:
+                    type: integer
+                    format: int32
+                distanceKm:
+                    type: number
+                    format: double
+                basePrice:
+                    type: number
+                    format: double
+                pricePerKm:
+                    type: number
+                    format: double
+                originalAmount:
+                    type: number
+                    format: double
+                discountAmount:
+                    type: number
+                    format: double
+                payableAmount:
+                    type: number
+                    format: double
+                ruleVersion:
+                    type: string
+        CompleteOrderReply:
+            type: object
+            properties:
+                order:
+                    $ref: '#/components/schemas/CarpoolOrder'
+        CompleteOrderRequest:
+            type: object
+            properties:
+                orderId:
+                    type: string
+                passengerId:
+                    type: string
+                completedLocation:
+                    $ref: '#/components/schemas/Location'
+        ConfirmOrderReply:
+            type: object
+            properties:
+                price:
+                    $ref: '#/components/schemas/CarpoolPrice'
+                insuranceNotice:
+                    type: string
+                payTimeoutMinutes:
+                    type: integer
+                    format: int32
+                distanceMeters:
+                    type: integer
+                    format: int32
+                durationSeconds:
+                    type: integer
+                    format: int32
+                routePolyline:
+                    type: string
+        ConfirmOrderRequest:
+            type: object
+            properties:
+                passengerId:
+                    type: string
+                start:
+                    $ref: '#/components/schemas/Location'
+                end:
+                    $ref: '#/components/schemas/Location'
+                departureMode:
+                    type: integer
+                    format: enum
+                departureTime:
+                    type: string
+                    format: date-time
+                specialRequirements:
+                    type: array
+                    items:
+                        type: string
+                passengerCount:
+                    type: integer
+                    format: int32
+        CreateOrderReply:
+            type: object
+            properties:
+                order:
+                    $ref: '#/components/schemas/CarpoolOrder'
+        CreateOrderRequest:
+            type: object
+            properties:
+                passengerId:
+                    type: string
+                start:
+                    $ref: '#/components/schemas/Location'
+                end:
+                    $ref: '#/components/schemas/Location'
+                departureMode:
+                    type: integer
+                    format: enum
+                departureTime:
+                    type: string
+                    format: date-time
+                specialRequirements:
+                    type: array
+                    items:
+                        type: string
+                passengerCount:
+                    type: integer
+                    format: int32
+                insuranceConfirmed:
+                    type: boolean
+        GetOrderReply:
+            type: object
+            properties:
+                order:
+                    $ref: '#/components/schemas/CarpoolOrder'
+        GoogleProtobufAny:
+            type: object
+            properties:
+                '@type':
+                    type: string
+                    description: The type of the serialized message.
+            additionalProperties: true
+            description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        Location:
+            type: object
+            properties:
+                address:
+                    type: string
+                city:
+                    type: string
+                longitude:
+                    type: number
+                    format: double
+                latitude:
+                    type: number
+                    format: double
+        PayOrderReply:
+            type: object
+            properties:
+                order:
+                    $ref: '#/components/schemas/CarpoolOrder'
+                paymentToken:
+                    type: string
+                paymentSignature:
+                    type: string
+        PayOrderRequest:
+            type: object
+            properties:
+                orderId:
+                    type: string
+                passengerId:
+                    type: string
+                payChannel:
+                    type: string
+        ReviewOrderReply:
+            type: object
+            properties:
+                reviewId:
+                    type: string
+                message:
+                    type: string
+        ReviewOrderRequest:
+            type: object
+            properties:
+                orderId:
+                    type: string
+                passengerId:
+                    type: string
+                rating:
+                    type: integer
+                    format: int32
+                content:
+                    type: string
+        SOSOrderReply:
+            type: object
+            properties:
+                sosId:
+                    type: string
+                status:
+                    type: string
+                message:
+                    type: string
+        SOSOrderRequest:
+            type: object
+            properties:
+                orderId:
+                    type: string
+                passengerId:
+                    type: string
+                currentLocation:
+                    $ref: '#/components/schemas/Location'
+                message:
+                    type: string
+        ShareOrderReply:
+            type: object
+            properties:
+                shareToken:
+                    type: string
+                shareUrl:
+                    type: string
+                expiredAt:
+                    type: string
+                    format: date-time
+        ShareOrderRequest:
+            type: object
+            properties:
+                orderId:
+                    type: string
+                passengerId:
+                    type: string
+        Status:
+            type: object
+            properties:
+                code:
+                    type: integer
+                    description: The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
+                    format: int32
+                message:
+                    type: string
+                    description: A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.
+                details:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GoogleProtobufAny'
+                    description: A list of messages that carry the error details.  There is a common set of message types for APIs to use.
+            description: 'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).'
+tags:
+    - name: Carpool

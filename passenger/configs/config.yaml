@@ -1,0 +1,40 @@
+server:
+  http:
+    addr: 0.0.0.0:8000
+    timeout: 1s
+  grpc:
+    addr: 0.0.0.0:9000
+    timeout: 1s
+data:
+  database:
+    driver: mysql
+    source: root:root@tcp(127.0.0.1:3306)/ride_hailing?parseTime=True&loc=Local
+  redis:
+    addr: 127.0.0.1:6379
+    read_timeout: 0.2s
+    write_timeout: 0.2s
+  real_name_verifier:
+    enabled: true
+    endpoint: https://market.cloud.tencent.com/products/17684
+    app_id: ""
+    app_key: ""
+    source: passenger
+    encryption_key: passenger-real-name-dev-key
+    timeout: 3s
+  amap_route:
+    enabled: true
+    endpoint: https://restapi.amap.com/v5/direction/driving
+    key: ""
+    timeout: 3s
+  carpool:
+    passenger_real_name_required: true
+    pay_timeout_minutes: 15
+    base_price: 5
+    price_per_km: 1.5
+    discount_passenger_threshold: 4
+    discount_rate: 0.9
+    rule_version: v1
+    insurance_notice: 平台提供基础出行保险，保障范围、理赔条件和免责说明以订单确认页展示为准。
+    share_base_url: https://passenger.example.com/carpool/share
+    payment_private_key: ""
+    payment_public_key: ""

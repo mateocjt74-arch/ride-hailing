@@ -1,0 +1,149 @@
+syntax = "proto3";
+
+package api.shuttle.v1;
+
+option go_package = "passenger/api/shuttle/v1;v1";
+option java_multiple_files = true;
+option java_package = "api.shuttle.v1";
+
+import "google/api/annotations.proto";
+
+service Shuttle {
+	rpc ListRoutes (ListRoutesRequest) returns (ListRoutesReply) {
+		option (google.api.http) = {
+			get: "/passenger/shuttle/routes"
+		};
+	}
+
+	rpc GetRoute (GetRouteRequest) returns (GetRouteReply) {
+		option (google.api.http) = {
+			get: "/passenger/shuttle/routes/{route_id}"
+		};
+	}
+
+	rpc ListRouteTrips (ListRouteTripsRequest) returns (ListRouteTripsReply) {
+		option (google.api.http) = {
+			get: "/passenger/shuttle/routes/{route_id}/trips"
+		};
+	}
+
+	rpc GetTrip (GetTripRequest) returns (GetTripReply) {
+		option (google.api.http) = {
+			get: "/passenger/shuttle/trips/{trip_id}"
+		};
+	}
+}
+
+enum RouteStatus {
+	ROUTE_STATUS_UNSPECIFIED = 0;
+	ROUTE_STATUS_DRAFT = 1;
+	ROUTE_STATUS_OPERATING = 2;
+	ROUTE_STATUS_DISABLED = 3;
+}
+
+enum TripStatus {
+	TRIP_STATUS_UNSPECIFIED = 0;
+	TRIP_STATUS_AVAILABLE = 1;
+	TRIP_STATUS_SOLD_OUT = 2;
+	TRIP_STATUS_DEPARTED = 3;
+	TRIP_STATUS_CANCELLED = 4;
+}
+
+enum StationType {
+	STATION_TYPE_UNSPECIFIED = 0;
+	STATION_TYPE_BOARDING = 1;
+	STATION_TYPE_DROPOFF = 2;
+	STATION_TYPE_PASSING = 3;
+}
+
+message ListRoutesRequest {
+	int32 page = 1;
+	int32 page_size = 2;
+}
+
+message ListRoutesReply {
+	repeated ShuttleRoute routes = 1;
+	int32 page = 2;
+	int32 page_size = 3;
+	int64 total = 4;
+}
+
+message GetRouteRequest {
+	string route_id = 1;
+}
+
+message GetRouteReply {
+	ShuttleRoute route = 1;
+	repeated RouteStation stations = 2;
+	RouteMap map = 3;
+}
+
+message ListRouteTripsRequest {
+	string route_id = 1;
+	string travel_date = 2;
+}
+
+message ListRouteTripsReply {
+	string route_id = 1;
+	string travel_date = 2;
+	repeated ShuttleTrip trips = 3;
+}
+
+message GetTripRequest {
+	string trip_id = 1;
+}
+
+message GetTripReply {
+	ShuttleTrip trip = 1;
+	ShuttleRoute route = 2;
+	repeated RouteStation stations = 3;
+}
+
+message ShuttleRoute {
+	string route_id = 1;
+	string route_no = 2;
+	string route_name = 3;
+	RouteStation start_station = 4;
+	RouteStation end_station = 5;
+	int32 total_duration_minutes = 6;
+	repeated string visible_tags = 7;
+	RouteStatus status = 8;
+}
+
+message RouteStation {
+	string station_id = 1;
+	string station_name = 2;
+	StationType station_type = 3;
+	int32 duration_from_start_minutes = 4;
+	string estimated_arrival_time = 5;
+	double longitude = 6;
+	double latitude = 7;
+}
+
+message RouteMap {
+	repeated GeoPoint points = 1;
+	string polyline = 2;
+	int32 distance_meters = 3;
+	int32 duration_seconds = 4;
+}
+
+message GeoPoint {
+	double longitude = 1;
+	double latitude = 2;
+}
+
+message ShuttleTrip {
+	string trip_id = 1;
+	string route_id = 2;
+	string departure_date = 3;
+	string departure_time = 4;
+	TripStatus status = 5;
+	repeated StationArrival station_arrivals = 6;
+}
+
+message StationArrival {
+	string station_id = 1;
+	string station_name = 2;
+	string estimated_arrival_time = 3;
+	int32 duration_from_start_minutes = 4;
+}
